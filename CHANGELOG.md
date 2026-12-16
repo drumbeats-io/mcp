@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-16
+
 ### Changed
 
 - Requests to the Drumbeats API now carry a `User-Agent`: `drumbeats-mcp/<version> (stdio)` on the npm server, and `drumbeats-mcp/<version> (hosted)` followed by the calling client's own User-Agent (for example `claude-code/2.1.345`) on the hosted server. The client part is limited to printable ASCII and 100 characters. Pings sent through `ping_start`, `ping_success` and `ping_failure` now show which server and client sent them in the ping's user agent. Before this, they carried Node's default.
@@ -136,7 +138,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   typecheck, test, build, and an AI-authorship guard), CodeQL, and Dependabot.
 - Container build (multi-stage `Dockerfile`) and `.mcpb` bundle manifest stub.
 
-[Unreleased]: https://github.com/drumbeats-io/mcp/compare/v0.5.3...HEAD
+[Unreleased]: https://github.com/drumbeats-io/mcp/compare/v0.5.4...HEAD
+[0.5.4]: https://github.com/drumbeats-io/mcp/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/drumbeats-io/mcp/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/drumbeats-io/mcp/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/drumbeats-io/mcp/compare/v0.5.0...v0.5.1
