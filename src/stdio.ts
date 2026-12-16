@@ -5,7 +5,7 @@ import { DrumbeatsApiClient } from './api/client.js'
 import { loadConfig } from './config.js'
 import { registerTools } from './tools/index.js'
 import type { ToolContext } from './tools/types.js'
-import { SERVER_INSTRUCTIONS, SERVER_NAME, SERVER_VERSION } from './version.js'
+import { apiUserAgent, SERVER_INSTRUCTIONS, SERVER_NAME, SERVER_VERSION } from './version.js'
 
 /**
  * Local fallback entrypoint: stdio transport authenticated with a Drumbeats
@@ -25,6 +25,7 @@ async function main(): Promise<void> {
       serviceBaseUrls: config.serviceBaseUrls,
       auth: { kind: 'apiKey', apiKey: config.apiKey },
       requestTimeoutMs: config.requestTimeoutMs,
+      userAgent: apiUserAgent('stdio'),
     }),
   }
 

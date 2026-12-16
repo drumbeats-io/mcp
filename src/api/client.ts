@@ -53,6 +53,8 @@ export interface DrumbeatsApiClientOptions {
   readonly requestTimeoutMs?: number
   /** Override fetch (used in tests). Defaults to the global fetch. */
   readonly fetchImpl?: typeof fetch
+  /** User-Agent header for every request. Omitted when not set. */
+  readonly userAgent?: string
 }
 
 const DEFAULT_TIMEOUT_MS = 15_000
@@ -70,8 +72,10 @@ export class DrumbeatsApiClient implements ApiClient {
   private readonly auth: ApiAuth
   private readonly timeoutMs: number
   private readonly fetchImpl: typeof fetch
+  private readonly userAgent: string | undefined
 
   constructor(options: DrumbeatsApiClientOptions) {
+    this.userAgent = options.userAgent
     this.baseUrl = options.baseUrl.replace(/\/+$/, '')
     this.serviceBaseUrls = options.serviceBaseUrls ?? {}
     this.auth = options.auth
@@ -106,6 +110,9 @@ export class DrumbeatsApiClient implements ApiClient {
     const headers: Record<string, string> = { Accept: 'application/json', ...this.authHeaders() }
     if (req.body !== undefined) {
       headers['Content-Type'] = 'application/json'
+    }
+    if (this.userAgent !== undefined) {
+      headers['User-Agent'] = this.userAgent
     }
 
     const timeoutSignal = AbortSignal.timeout(this.timeoutMs)

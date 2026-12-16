@@ -8,7 +8,7 @@ import { TokenVerificationError, verifyBearerToken } from './auth/verify-token.j
 import { type AppConfig, loadConfig } from './config.js'
 import { registerTools } from './tools/index.js'
 import type { ToolContext } from './tools/types.js'
-import { SERVER_INSTRUCTIONS, SERVER_NAME, SERVER_VERSION } from './version.js'
+import { apiUserAgent, SERVER_INSTRUCTIONS, SERVER_NAME, SERVER_VERSION } from './version.js'
 
 function bearerFrom(req: Request): string | undefined {
   const header = req.header('authorization')
@@ -51,6 +51,7 @@ async function handleMcpRequest(config: AppConfig, req: Request, res: Response):
         serviceBaseUrls: config.serviceBaseUrls,
         auth: { kind: 'bearer', token: verified.raw },
         requestTimeoutMs: config.requestTimeoutMs,
+        userAgent: apiUserAgent('hosted', req.get('user-agent')),
       }),
     }
 
