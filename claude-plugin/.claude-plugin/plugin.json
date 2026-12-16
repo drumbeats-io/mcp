@@ -1,0 +1,13 @@
+{
+	"name": "drumbeats",
+	"version": "0.1.0",
+	"description": "Find the scheduled jobs and agent runs in a repository, create Drumbeats monitors for them and add the pings.",
+	"author": {
+		"name": "Drumbeats",
+		"url": "https://drumbeats.io"
+	},
+	"homepage": "https://drumbeats.io/docs/integrations/ai-agent-runs",
+	"repository": "https://github.com/drumbeats-io/mcp",
+	"license": "Apache-2.0",
+	"keywords": ["monitoring", "cron", "heartbeat", "scheduled-tasks", "mcp"]
+}

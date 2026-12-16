@@ -1,0 +1,12 @@
+{
+	"name": "drumbeats",
+	"owner": { "name": "Drumbeats", "url": "https://drumbeats.io" },
+	"description": "Drumbeats plugins for Claude Code.",
+	"plugins": [
+		{
+			"name": "drumbeats",
+			"source": "./claude-plugin",
+			"description": "Find the scheduled jobs and agent runs in a repository, create Drumbeats monitors for them and add the pings."
+		}
+	]
+}
