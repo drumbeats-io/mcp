@@ -290,6 +290,8 @@ const DESCRIPTION = [
   '- JOB_HEARTBEAT: a passive endpoint your job pings (schedule = expected interval).',
   '- UPTIME_HTTP: Drumbeats polls a URL (schedule = poll interval; requires uptime_url).',
   'All uptime_* fields are only valid when type is UPTIME_HTTP.',
+  'For an AI agent reporting its own runs: JOB_CRON with the schedule the agent runs on, or JOB_BASIC with ' +
+    'max_duration_seconds for one-off runs that should finish within a time limit.',
   'Wire alerts at create time with notification_channel_ids / notification_group_ids',
   '(UUIDs discoverable via list_projects include=channels,groups).',
   'Notification channel types: EMAIL, SLACK, TELEGRAM, DISCORD, WEBHOOK, PAGERDUTY, SMS, PUSH.',

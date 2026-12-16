@@ -21,4 +21,9 @@ export const SERVER_INSTRUCTIONS =
   'list_monitors / get_monitor / get_monitor_history to inspect; pause_monitor / resume_monitor to mute ' +
   'or restore; ping_start / ping_success / ping_failure to report a job run without curl; get_uptime_summary for a project SLA rollup; list_incidents / manage_incident to triage ' +
   'downtime. The check_http, check_ssl, and check_dns diagnostics need no account or API key — use them ' +
-  'for ad-hoc checks anytime.'
+  'for ad-hoc checks anytime. ' +
+  'If you are an agent that runs on a schedule, you can report your own runs: create one monitor for your ' +
+  'schedule (JOB_CRON), save its id where your next run will read it, call ping_start when a run begins, ' +
+  'and call ping_success only after you have checked that the work exists (the file, the rows, the sent ' +
+  'message). Otherwise call ping_failure with the reason. If a run never reports, Drumbeats alerts the ' +
+  'people on the monitor.'
