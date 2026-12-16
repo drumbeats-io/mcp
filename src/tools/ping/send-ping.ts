@@ -113,12 +113,12 @@ const PING_TOOLS: Readonly<Record<PingEvent, { name: string; title: string; desc
   success: {
     name: 'ping_success',
     title: 'Ping: run succeeded',
-    description: `Tell Drumbeats a monitored job finished successfully. This is the heartbeat that keeps the monitor up. ${CURL_NOTE}`,
+    description: `Tell Drumbeats a monitored job finished successfully. This is the heartbeat that keeps the monitor up. If you are reporting your own run as an agent, send it after you have checked the result exists, not when your session ends; put what you checked in message (e.g. "wrote 42 rows"). ${CURL_NOTE}`,
   },
   failure: {
     name: 'ping_failure',
     title: 'Ping: run failed',
-    description: `Tell Drumbeats a monitored job failed. This marks the run failed and can open an incident and send alerts. ${CURL_NOTE}`,
+    description: `Tell Drumbeats a monitored job failed. This marks the run failed and can open an incident and send alerts. Agents: also use it when a run ends without the result it was asked for (a tool was missing, a limit was hit, nothing was written), with the reason in message. ${CURL_NOTE}`,
   },
 }
 

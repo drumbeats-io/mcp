@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-16
+
 ### Added
 
 - `glama.json` at the repository root names the maintainers (`urtuba`, `k-salih`), which is how Glama lets an organization claim its server listing.
+
+### Changed
+
+- The server instructions and the `ping_success`, `ping_failure` and `create_monitor` descriptions now tell an agent how to report its own scheduled runs: one `JOB_CRON` monitor for its schedule, `ping_start` when a run begins, `ping_success` only after checking the result exists, `ping_failure` with the reason otherwise. The README has the same recipe under "Report job runs".
 
 ### Removed
 
@@ -124,7 +130,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   typecheck, test, build, and an AI-authorship guard), CodeQL, and Dependabot.
 - Container build (multi-stage `Dockerfile`) and `.mcpb` bundle manifest stub.
 
-[Unreleased]: https://github.com/drumbeats-io/mcp/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/drumbeats-io/mcp/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/drumbeats-io/mcp/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/drumbeats-io/mcp/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/drumbeats-io/mcp/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/drumbeats-io/mcp/compare/v0.4.1...v0.5.0

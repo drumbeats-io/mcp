@@ -189,6 +189,19 @@ Each takes the monitor's id plus an optional `run_id`, `message` and `payload`. 
 do the same as calling the monitor's ping URL, which helps when an agent can't make
 outbound HTTP requests, as in Claude Code cloud scheduled tasks.
 
+An agent can use these tools to report its own runs. Give the agent one `JOB_CRON`
+monitor with the schedule it runs on, and a line in its instructions:
+
+```text
+At the start of each run, call ping_start for monitor <id> and keep the run_id.
+When the work is done, check the result exists, then call ping_success with what you checked.
+If it does not exist, call ping_failure with the reason.
+```
+
+If a run starts and never finishes, or never starts, the monitor alerts whoever is on it.
+Send `ping_success` after checking the result, not when the session ends: an agent's
+session can end without errors and without the work.
+
 </details>
 
 <details>
@@ -222,6 +235,7 @@ These work with no Drumbeats account or key. Add the server through `npx` withou
 ```text
 List my monitors and tell me which ones are down.
 Create a cron monitor for my nightly backup, every day at 02:00 UTC.
+Set up a monitor for this scheduled task and report each run to it.
 What was my uptime over the last 30 days?
 Show open incidents and acknowledge the newest one.
 Is https://example.com up right now?
