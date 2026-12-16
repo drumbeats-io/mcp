@@ -91,6 +91,19 @@ it runs the sign-in (OAuth 2.1 with PKCE).
 
 </details>
 
+### Claude Code plugin
+
+The plugin connects the hosted server and adds a `set-up-monitoring` skill. The skill
+finds the scheduled jobs and agent runs in a repository and proposes a monitor for each.
+It creates only the ones you approve, then adds the pings and sends a test run.
+
+```bash
+claude plugin install drumbeats --marketplace drumbeats-io/mcp
+```
+
+Then run `/mcp` to sign in, and ask Claude to set up monitoring, or type
+`/drumbeats:set-up-monitoring`.
+
 ### On your machine, with an API key
 
 Create a key at [drumbeats.io/account/api-keys](https://drumbeats.io/account/api-keys).

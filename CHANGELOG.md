@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A Claude Code plugin in `claude-plugin/`, listed by the marketplace file `.claude-plugin/marketplace.json`. It connects the hosted server and adds the `set-up-monitoring` skill, which finds scheduled jobs and agent runs in a repository, proposes monitors, creates the approved ones, adds the pings and sends a test run. Install with `claude plugin install drumbeats --marketplace drumbeats-io/mcp`. The plugin is not part of the npm package.
+
 ## [0.5.3] - 2026-12-16
 
 ### Added
