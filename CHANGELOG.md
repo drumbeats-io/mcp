@@ -7,19 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- A Claude Code plugin in `claude-plugin/`, listed by the marketplace file `.claude-plugin/marketplace.json`. It connects the hosted server and adds the `set-up-monitoring` skill, which finds scheduled jobs and agent runs in a repository, proposes monitors, creates the approved ones, adds the pings and sends a test run. Install with `claude plugin install drumbeats --marketplace drumbeats-io/mcp`. The plugin is not part of the npm package.
-
 ## [0.5.3] - 2026-12-16
 
 ### Added
 
+- A Claude Code plugin in `claude-plugin/`, listed by the marketplace file `.claude-plugin/marketplace.json`. It connects the hosted server and adds the `set-up-monitoring` skill, which finds scheduled jobs and agent runs in a repository, proposes monitors, creates the approved ones, adds the pings and sends a test run. Install with `claude plugin install drumbeats --marketplace drumbeats-io/mcp`. The plugin is not part of the npm package.
 - `glama.json` at the repository root names the maintainers (`urtuba`, `k-salih`), which is how Glama lets an organization claim its server listing.
 
 ### Changed
 
 - The server instructions and the `ping_success`, `ping_failure` and `create_monitor` descriptions now tell an agent how to report its own scheduled runs: one `JOB_CRON` monitor for its schedule, `ping_start` when a run begins, `ping_success` only after checking the result exists, `ping_failure` with the reason otherwise. The README has the same recipe under "Report job runs".
+- Updated development tooling: `@biomejs/biome` 2.6.3 → 2.6.10, `vitest` 5.0.5 → 5.1.2, `@types/node` 22.20.5 → 22.20.7, and the CodeQL workflow's `github/codeql-action` to 4.39.5. The published package is unchanged by these.
 
 ### Removed
 
