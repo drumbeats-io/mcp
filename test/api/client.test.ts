@@ -72,3 +72,33 @@ describe('DrumbeatsApiClient per-service routing', () => {
     expect(urls[1]).toBe('https://api.drumbeats.io/beats/v1/monitors')
   })
 })
+
+describe('DrumbeatsApiClient User-Agent', () => {
+  function headerFetch(): { fetchImpl: typeof fetch; seen: Array<string | undefined> } {
+    const seen: Array<string | undefined> = []
+    const fetchImpl = (async (_input: string | URL, init?: RequestInit) => {
+      seen.push((init?.headers as Record<string, string> | undefined)?.['User-Agent'])
+      return new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } })
+    }) as unknown as typeof fetch
+    return { fetchImpl, seen }
+  }
+
+  it('sends the configured User-Agent on every request', async () => {
+    const { fetchImpl, seen } = headerFetch()
+    const client = new DrumbeatsApiClient({
+      baseUrl: APEX,
+      auth: { kind: 'apiKey', apiKey: 'k' },
+      fetchImpl,
+      userAgent: 'drumbeats-mcp/9.9.9 (stdio)',
+    })
+    await client.request({ path: '/v1/monitors' })
+    await client.request({ method: 'POST', path: '/v1/ping/m/start', body: {} })
+    expect(seen).toEqual(['drumbeats-mcp/9.9.9 (stdio)', 'drumbeats-mcp/9.9.9 (stdio)'])
+  })
+
+  it('sends no User-Agent header when none is configured', async () => {
+    const { fetchImpl, seen } = headerFetch()
+    await clientWith(fetchImpl).request({ path: '/v1/monitors' })
+    expect(seen).toEqual([undefined])
+  })
+})

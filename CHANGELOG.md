@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Requests to the Drumbeats API now carry a `User-Agent`: `drumbeats-mcp/<version> (stdio)` on the npm server, and `drumbeats-mcp/<version> (hosted)` followed by the calling client's own User-Agent (for example `claude-code/2.1.345`) on the hosted server. The client part is limited to printable ASCII and 100 characters. Pings sent through `ping_start`, `ping_success` and `ping_failure` now show which server and client sent them in the ping's user agent. Before this, they carried Node's default.
+
 ## [0.5.3] - 2026-12-16
 
 ### Added

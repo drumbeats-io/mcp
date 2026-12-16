@@ -12,6 +12,23 @@ const pkg = createRequire(import.meta.url)('../package.json') as PackageManifest
 export const SERVER_NAME = pkg.name
 export const SERVER_VERSION = pkg.version
 
+const CLIENT_UA_MAX = 100
+
+/**
+ * User-Agent the server sends to the Drumbeats API, so pings and API calls made
+ * through MCP can be told apart from other clients. On the hosted transport the
+ * calling MCP client's own User-Agent (e.g. "claude-code/2.1.345") is appended,
+ * trimmed to printable ASCII and 100 characters.
+ */
+export function apiUserAgent(transport: 'stdio' | 'hosted', clientUserAgent?: string): string {
+  const base = `drumbeats-mcp/${SERVER_VERSION} (${transport})`
+  const client = (clientUserAgent ?? '')
+    .replace(/[^\x20-\x7e]/g, '')
+    .trim()
+    .slice(0, CLIENT_UA_MAX)
+  return client.length > 0 ? `${base} ${client}` : base
+}
+
 // Server-level guidance surfaced to MCP clients at initialize. Defined once and
 // shared by both transports so the stdio and hosted servers stay in lockstep.
 export const SERVER_INSTRUCTIONS =
