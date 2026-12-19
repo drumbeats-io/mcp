@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-19
+
 ### Changed
 
 - The listing name is now "Drumbeats.io MCP": a `title` in `server.json` for the MCP Registry, the npm description, the Claude Desktop extension display name and the README. Running text still says Drumbeats. No change to tools or behaviour.
@@ -142,7 +144,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   typecheck, test, build, and an AI-authorship guard), CodeQL, and Dependabot.
 - Container build (multi-stage `Dockerfile`) and `.mcpb` bundle manifest stub.
 
-[Unreleased]: https://github.com/drumbeats-io/mcp/compare/v0.5.4...HEAD
+[Unreleased]: https://github.com/drumbeats-io/mcp/compare/v0.5.5...HEAD
+[0.5.5]: https://github.com/drumbeats-io/mcp/compare/v0.5.4...v0.5.5
 [0.5.4]: https://github.com/drumbeats-io/mcp/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/drumbeats-io/mcp/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/drumbeats-io/mcp/compare/v0.5.1...v0.5.2
