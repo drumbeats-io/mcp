@@ -2,7 +2,7 @@
   <a href="https://drumbeats.io">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/drumbeats-io/mcp/main/docs/banner-dark.svg">
-      <img alt="Drumbeats MCP: cron, heartbeat and uptime monitoring from your AI assistant" src="https://raw.githubusercontent.com/drumbeats-io/mcp/main/docs/banner-light.svg" width="100%">
+      <img alt="Drumbeats.io MCP: cron, heartbeat and uptime monitoring from your AI assistant" src="https://raw.githubusercontent.com/drumbeats-io/mcp/main/docs/banner-light.svg" width="100%">
     </picture>
   </a>
 </p>
@@ -14,7 +14,7 @@
   <a href="https://glama.ai/mcp/servers/drumbeats-io/mcp"><img alt="drumbeats-io/mcp MCP server" src="https://glama.ai/mcp/servers/drumbeats-io/mcp/badges/score.svg"></a>
 </p>
 
-[Drumbeats](https://drumbeats.io) watches cron jobs, background workers and websites.
+[Drumbeats.io](https://drumbeats.io) watches cron jobs, background workers and websites.
 When a job misses its schedule, reports a failure or a site stops answering, it opens
 an incident and alerts you.
 

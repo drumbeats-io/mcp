@@ -2,7 +2,7 @@
 	"name": "@drumbeats/mcp",
 	"version": "0.5.4",
 	"mcpName": "io.github.drumbeats-io/mcp",
-	"description": "Official MCP server for Drumbeats. Create and manage cron, heartbeat and uptime monitors, report job runs and handle incidents from Claude, Cursor or VS Code.",
+	"description": "Official Drumbeats.io MCP server. Create and manage cron, heartbeat and uptime monitors, report job runs and handle incidents from Claude, Cursor or VS Code.",
 	"license": "Apache-2.0",
 	"type": "module",
 	"author": "Lucky S Software (https://luckys.dev)",

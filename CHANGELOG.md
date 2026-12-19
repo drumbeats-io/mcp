@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The listing name is now "Drumbeats.io MCP": a `title` in `server.json` for the MCP Registry, the npm description, the Claude Desktop extension display name and the README. Running text still says Drumbeats. No change to tools or behaviour.
+
 ## [0.5.4] - 2026-12-16
 
 ### Changed
