@@ -31,7 +31,7 @@ export type ListIncidentsArgs = {
 }
 
 const DESCRIPTION =
-  'List incidents for a Drumbeats project (downtime / missed-run events), newest first and paginated. ' +
+  'List incidents for a Drumbeats project (outages, missed runs and run warnings), newest first and paginated. ' +
   'Requires a project_id from list_projects. Filter by status (OPEN, ACKNOWLEDGED, RESOLVED) or a single monitor.'
 
 export async function listIncidents(ctx: ToolContext, args: ListIncidentsArgs): Promise<CallToolResult> {

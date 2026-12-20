@@ -7,7 +7,7 @@ import { errorResult, jsonResult } from '../result.js'
 import type { ToolContext } from '../types.js'
 
 /**
- * Heartbeat ping tools — the MCP equivalent of `curl -X POST .../v1/ping/:monitorId/:event`.
+ * Ping tools: the MCP equivalent of `curl -X POST .../v1/ping/:monitorId/:event`.
  *
  * The ping route lives on the beats service (`POST /v1/ping/:monitorId/:event`,
  * public path `https://api.drumbeats.io/beats/v1/ping/...`). It is
@@ -47,7 +47,7 @@ export const pingInputShape = {
     .max(200)
     .optional()
     .describe(
-      'Pairs a start with its success/failure so Drumbeats can time the run. Reuse the run_id ping_start returned.'
+      'Pairs a start ping with its success or fail ping so Drumbeats can time the run. Reuse the run_id ping_start returned.'
     ),
   message: z
     .string()
@@ -113,12 +113,12 @@ const PING_TOOLS: Readonly<Record<PingEvent, { name: string; title: string; desc
   success: {
     name: 'ping_success',
     title: 'Ping: run succeeded',
-    description: `Tell Drumbeats a monitored job finished successfully. This is the heartbeat that keeps the monitor up. If you are reporting your own run as an agent, send it after you have checked the result exists, not when your session ends; put what you checked in message (e.g. "wrote 42 rows"). ${CURL_NOTE}`,
+    description: `Tell Drumbeats a monitored job finished successfully. This is the ping that keeps the monitor up. If you are reporting your own run as an agent, send it after you have checked the result exists, not when your session ends; put what you checked in message (e.g. "wrote 42 rows"). ${CURL_NOTE}`,
   },
   failure: {
     name: 'ping_failure',
     title: 'Ping: run failed',
-    description: `Tell Drumbeats a monitored job failed. This marks the run failed and can open an incident and send alerts. Agents: also use it when a run ends without the result it was asked for (a tool was missing, a limit was hit, nothing was written), with the reason in message. ${CURL_NOTE}`,
+    description: `Send a fail ping (the /fail signal): tell Drumbeats a monitored job failed. This marks the run failed and can open an incident and send alerts. Agents: also use it when a run ends without the result it was asked for (a tool was missing, a limit was hit, nothing was written), with the reason in message. ${CURL_NOTE}`,
   },
 }
 

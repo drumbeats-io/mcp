@@ -67,9 +67,9 @@ const commonFields = {
     .min(15)
     .optional()
     .describe(
-      'Seconds to wait after the expected check-in time before counting a miss (must be at least 15 — a lower ' +
-        'value can trap a monitor in DOWN, since a ping arriving even slightly late would never count as ' +
-        "on-time). Doesn't apply to JOB_BASIC (event-driven, no schedule to be late against). Defaults to 300 " +
+      'Seconds to wait after the expected ping time before counting a miss (must be at least 15 — a lower ' +
+        'value can trap a monitor in DOWN, since a ping arriving even slightly after the expected time would never ' +
+        "count as on time). Doesn't apply to JOB_BASIC (event-driven, no schedule to miss). Defaults to 300 " +
         '(5 minutes).'
     ),
   schedule_tolerance: z
@@ -78,7 +78,7 @@ const commonFields = {
     .min(1)
     .optional()
     .describe(
-      'Number of consecutive missed check-ins that transitions the monitor to DOWN and opens a MISSED incident. ' +
+      'Number of consecutive missed pings that transitions the monitor to DOWN and opens a MISSED incident. ' +
         "1 = alert on the very first miss; 3 = allow 2 misses before alerting. Doesn't apply to JOB_BASIC. " +
         'Defaults to 1.'
     ),
@@ -88,7 +88,7 @@ const commonFields = {
     .min(1)
     .optional()
     .describe(
-      'Number of consecutive FAILURE pings (or non-zero exit codes) that transitions the monitor to DOWN and ' +
+      'Number of consecutive fail pings (or non-zero exit codes) that transitions the monitor to DOWN and ' +
         'opens a FAILED incident. 1 = alert on the very first failure; 3 = allow 2 failures before alerting. ' +
         'Applies to every monitor type, including JOB_BASIC. Defaults to 1.'
     ),
@@ -110,8 +110,8 @@ const commonFields = {
     .describe(
       'If set, a job (not UPTIME_HTTP) that reports a longer duration than this many seconds creates a ' +
         'DURATION_HIGH incident — informational only, does not affect UP/DOWN status. Must be greater than ' +
-        'min_duration_seconds if both are set. For JOB_BASIC specifically this also acts as a hard timeout: a run ' +
-        'that started (a START ping) but never finished within this many seconds is automatically marked FAILED.'
+        'min_duration_seconds if both are set. For JOB_BASIC this is also a time limit: a run ' +
+        'that started (a start ping) but sent no success or fail ping within this many seconds is marked timed out (failed).'
     ),
   alert_surge_threshold: z
     .number()

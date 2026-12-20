@@ -17,7 +17,7 @@ export const getMonitorHistoryInputShape = {
     .enum(KINDS)
     .default('pings')
     .describe(
-      'Which history to fetch: pings (job check-ins, paginated), warnings (JOB_BASIC ping-hygiene issues), ' +
+      'Which history to fetch: pings (paginated), warnings (JOB_BASIC ping-hygiene issues), ' +
         'checks (latest uptime check result), response_times (uptime response-time statistics).'
     ),
   page: z.number().int().positive().optional().describe('Page number for kind=pings (default 1).'),

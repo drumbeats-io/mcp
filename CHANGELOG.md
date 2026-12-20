@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Tool descriptions use the same words as the app and docs: a ping is the request, its signal is start, success, fail or log, a run goes from start to finish. "Check-in" and "hard timeout" are gone; `ping_failure` says it sends the `/fail` signal. Tool names, inputs and outputs are unchanged.
+
 ## [0.5.5] - 2026-12-19
 
 ### Changed
