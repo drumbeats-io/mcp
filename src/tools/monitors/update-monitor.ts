@@ -64,7 +64,7 @@ export const updateMonitorInputShape = {
     .min(15)
     .optional()
     .describe(
-      'Seconds to wait after the expected check-in time before counting a miss (must be at least 15). Ignored ' +
+      'Seconds to wait after the expected ping time before counting a miss (must be at least 15). Ignored ' +
         'for JOB_BASIC.'
     ),
   schedule_tolerance: z
@@ -73,7 +73,7 @@ export const updateMonitorInputShape = {
     .min(1)
     .optional()
     .describe(
-      'Number of consecutive missed check-ins before transitioning to DOWN (1 = alert on the very first miss). ' +
+      'Number of consecutive missed pings before transitioning to DOWN (1 = alert on the very first miss). ' +
         'Ignored for JOB_BASIC.'
     ),
   failure_tolerance: z
@@ -82,7 +82,7 @@ export const updateMonitorInputShape = {
     .min(1)
     .optional()
     .describe(
-      'Number of consecutive FAILURE pings before transitioning to DOWN (1 = alert on the very first failure). ' +
+      'Number of consecutive fail pings before transitioning to DOWN (1 = alert on the very first failure). ' +
         'Applies to every monitor type, including JOB_BASIC.'
     ),
   min_duration_seconds: z
@@ -104,7 +104,7 @@ export const updateMonitorInputShape = {
     .describe(
       'If set, a job (not UPTIME_HTTP) reporting a longer duration than this creates a DURATION_HIGH incident ' +
         '(informational only). Must be greater than min_duration_seconds if both are set. For JOB_BASIC this also ' +
-        'acts as a hard timeout on started-but-unfinished runs. Pass null to clear.'
+        'acts as a time limit: a started run with no success or fail ping by then is marked timed out. Pass null to clear.'
     ),
   alert_surge_threshold: z
     .number()
