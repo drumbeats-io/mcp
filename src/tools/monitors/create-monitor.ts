@@ -25,7 +25,7 @@ const commonFields = {
     .describe(
       'Schedule expression; format depends on type. JOB_CRON: a cron expression (e.g. "0 2 * * *"). ' +
         'JOB_HEARTBEAT: an interval string "<number><unit>" with unit s/m/h/d/w (e.g. "5m", "1h"), how often your ' +
-        'job must ping in. UPTIME_HTTP: the poll interval, one of "30s", "1m", "3m" or "5m" on every plan; ' +
+        'job must ping in. UPTIME_HTTP: the poll interval, one of "30s" (paid plans only), "1m", "3m" or "5m"; ' +
         'use "1m" unless the user asks otherwise. ' +
         'JOB_BASIC: required but ignored for timing (JOB_BASIC is event-driven and never goes overdue on a ' +
         'schedule) — pass any non-empty placeholder such as "@event".'

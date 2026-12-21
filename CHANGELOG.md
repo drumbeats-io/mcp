@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `create_monitor` describes the `UPTIME_HTTP` schedule as one of `30s`, `1m`, `3m` or `5m` on every plan, and suggests `1m`. The API refuses other uptime intervals for new monitors and interval changes. `JOB_HEARTBEAT` keeps the free-form interval string. Tool names, inputs and outputs are unchanged.
+- `create_monitor` describes the `UPTIME_HTTP` schedule as one of `30s` (paid plans only), `1m`, `3m` or `5m`, and suggests `1m`. The API refuses other uptime intervals for new monitors and interval changes. `JOB_HEARTBEAT` keeps the free-form interval string. Tool names, inputs and outputs are unchanged.
 
 ## [0.5.6] - 2026-12-20
 
