@@ -7,14 +7,14 @@
 		"url": "https://github.com/drumbeats-io/mcp",
 		"source": "github"
 	},
-	"version": "0.5.6",
+	"version": "0.5.7",
 	"websiteUrl": "https://drumbeats.io",
 	"packages": [
 		{
 			"registryType": "npm",
 			"registryBaseUrl": "https://registry.npmjs.org",
 			"identifier": "@drumbeats/mcp",
-			"version": "0.5.6",
+			"version": "0.5.7",
 			"transport": {
 				"type": "stdio"
 			},
