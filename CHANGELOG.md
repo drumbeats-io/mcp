@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-12-21
+
+### Changed
+
+- `create_monitor` describes the `UPTIME_HTTP` schedule as one of `30s` (paid plans only), `1m`, `3m` or `5m`, and suggests `1m`. The API refuses other uptime intervals for new monitors and interval changes. `JOB_HEARTBEAT` keeps the free-form interval string. Tool names, inputs and outputs are unchanged.
+
 ## [0.5.6] - 2026-12-20
 
 ### Changed
@@ -150,7 +156,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   typecheck, test, build, and an AI-authorship guard), CodeQL, and Dependabot.
 - Container build (multi-stage `Dockerfile`) and `.mcpb` bundle manifest stub.
 
-[Unreleased]: https://github.com/drumbeats-io/mcp/compare/v0.5.6...HEAD
+[Unreleased]: https://github.com/drumbeats-io/mcp/compare/v0.5.7...HEAD
+[0.5.7]: https://github.com/drumbeats-io/mcp/compare/v0.5.6...v0.5.7
 [0.5.6]: https://github.com/drumbeats-io/mcp/compare/v0.5.5...v0.5.6
 [0.5.5]: https://github.com/drumbeats-io/mcp/compare/v0.5.4...v0.5.5
 [0.5.4]: https://github.com/drumbeats-io/mcp/compare/v0.5.3...v0.5.4
